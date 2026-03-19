@@ -111,7 +111,6 @@ const TrustBar = ({ mounted }: { mounted: boolean }) => (
       style={{
         background: "#1a2e1e",
         borderColor: "#ffffff14",
-        divideColor: "#ffffff10",
       }}
     >
       {trustBadges.map((badge) => (
