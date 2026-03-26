@@ -5,40 +5,13 @@
 // ---------------------------------------------------------------------------
  
 const FooterLogo = () => (
-  <a href="/" className="inline-flex items-center gap-3 group" aria-label="Advanced Ecology Home">
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M18 3C18 3 6 12 6 21C6 27.627 11.373 33 18 33C24.627 33 30 27.627 30 21C30 12 18 3 18 3Z"
-        fill="url(#leafGradFooter)"
-      />
-      <path
-        d="M18 33C18 18 28 12 28 12"
-        stroke="white"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      <defs>
-        <linearGradient id="leafGradFooter" x1="18" y1="3" x2="18" y2="33" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#86efac" />
-          <stop offset="100%" stopColor="#15803d" />
-        </linearGradient>
-      </defs>
-    </svg>
-    <div className="flex flex-col leading-none gap-0.5">
-      <span
-        className="text-white font-bold text-[15px] tracking-tight group-hover:text-green-300 transition-colors duration-200"
-        style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-      >
-        Advanced Ecology
-      </span>
-      <span
-        className="text-[9px] font-medium uppercase tracking-[0.18em] text-green-500"
-        style={{ fontFamily: "'DM Sans', sans-serif" }}
-      >
-        Natural Resource Management
-      </span>
-    </div>
+  <a href="/" className="inline-flex items-center group" aria-label="Advanced Ecology Home">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      src="/logo-white.png"
+      alt="Advanced Ecology — Natural Resource Management"
+      className="h-10 w-auto object-contain"
+    />
   </a>
 );
  

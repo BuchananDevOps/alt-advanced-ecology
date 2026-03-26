@@ -321,7 +321,7 @@ const BeforeAfterSlider = ({ inView }: { inView: boolean }) => {
       <div
         ref={containerRef}
         className="relative select-none rounded-xl overflow-hidden cursor-col-resize"
-        style={{ aspectRatio: "16/9", touchAction: "none" }}
+        style={{ aspectRatio: "4/3", touchAction: "none" }}
         onMouseDown={onMouseDown}
         onTouchMove={(e) => onTouchMove(e.nativeEvent)}
         onTouchStart={(e) => updatePosition(e.touches[0].clientX)}

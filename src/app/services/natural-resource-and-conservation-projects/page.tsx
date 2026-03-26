@@ -1,8 +1,10 @@
 "use client";
  
 import { useEffect, useRef, useState } from "react";
- 
-const dm = "'DM Sans', sans-serif";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
+
+const dm= "'DM Sans', sans-serif";
 const playfair = "'Playfair Display', Georgia, serif";
 const bg = "#111211";
 const bgCard = "#161b17";
@@ -57,6 +59,7 @@ const services = [
     title: "Wildlife Management",
     image: "/services/natural-resource-and-conservation-projects/wildlife-management.jpg",
     body: "Our wildlife management focuses on Habitat Improvement, Food Plot installation, and Nesting Box installation — all designed to establish and support native species with quality food sources or nesting structures that improve biodiversity and promote a healthy wildlife population.",
+    imagePosition: "top" as const,
   },
 ];
  
@@ -96,7 +99,7 @@ const ServiceRow = ({ service, index, inView }: { service: typeof services[0]; i
       <div className={even ? "lg:order-1" : "lg:order-2"}>
         <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${border}`, aspectRatio: "16/9" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={service.image} alt={service.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+          <img src={service.image} alt={service.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" style={{ objectPosition: ('imagePosition' in service ? service.imagePosition : undefined) }} />
         </div>
       </div>
       <div className={even ? "lg:order-2" : "lg:order-1"}>
@@ -116,7 +119,8 @@ export default function NaturalResourcePage() {
     <>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700;800&display=swap');`}</style>
       <main style={{ background: bg }}>
- 
+        <Navbar />
+
         {/* Hero */}
         <section className="relative pt-32 pb-16 overflow-hidden" style={{ background: bg }}>
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`, backgroundSize: "128px" }} />
@@ -208,6 +212,7 @@ export default function NaturalResourcePage() {
             </div>
           </div>
         </section>
+        <Footer />
       </main>
     </>
   );

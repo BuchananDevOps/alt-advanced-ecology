@@ -1,6 +1,8 @@
 "use client";
  
 import { useEffect, useRef, useState } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
  
 // ---------------------------------------------------------------------------
 // Design tokens
@@ -71,7 +73,7 @@ interface ServiceData {
   icon: React.ReactNode;
 }
  
-const services: ServiceData[] = [
+export const services: ServiceData[] = [
   {
     number: "01",
     id: "natural-resource",
@@ -339,7 +341,7 @@ function ServiceSection({ service, flipped }: ServiceSectionProps) {
                 className="inline-flex items-center gap-2.5 px-6 py-3 rounded-sm text-white text-[11px] font-bold uppercase tracking-widest transition-all duration-200 hover:-translate-y-0.5"
                 style={{ background: "#15803d", fontFamily: DM, boxShadow: "0 4px 20px rgba(21,128,61,0.25)" }}
               >
-                Learn More About This Service
+                Learn More About This {service.label}
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
                   <path d="M2 6.5h9M7 3.5l3 3-3 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -417,21 +419,73 @@ function ServicesHero() {
           </div>
         </div>
  
-        {/* Stat strip */}
+        {/* Trust bar */}
         <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden"
-          style={{ background: BORDER, ...anim(inView, 0.3) }}
+          className="flex items-stretch divide-x overflow-hidden w-full max-w-3xl mx-auto rounded-2xl shadow-2xl border"
+          style={{
+            background: "#1a2e1e",
+            borderColor: "#ffffff14",
+            ...anim(inView, 0.3),
+          }}
         >
           {[
-            { value: "20+", label: "Years of Experience" },
-            { value: "3",   label: "Core Service Areas" },
-            { value: "500+",label: "Projects Completed" },
-            { value: "4",   label: "States Served" },
-          ].map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center justify-center py-6 px-4 text-center"
-              style={{ background: BG_CARD }}>
-              <p className="font-bold mb-1" style={{ fontFamily: PF, fontSize: "clamp(1.8rem, 3vw, 2.4rem)", color: WHITE }}>{stat.value}</p>
-              <p className="text-[10px] font-semibold uppercase tracking-widest" style={{ fontFamily: DM, color: DIM_LO }}>{stat.label}</p>
+            {
+              icon: (
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="M11 2L4 5.5V10.5C4 14.5 7 18.2 11 19.5C15 18.2 18 14.5 18 10.5V5.5L11 2Z" stroke="#4ade80" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M8 11L10 13L14 9" stroke="#4ade80" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              ),
+              label: "Fully Licensed",
+              sub: "State of Delaware",
+            },
+            {
+              icon: (
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <rect x="3" y="6" width="16" height="12" rx="2" stroke="#4ade80" strokeWidth="1.5"/>
+                  <path d="M7 6V5C7 3.9 7.9 3 9 3H13C14.1 3 15 3.9 15 5V6" stroke="#4ade80" strokeWidth="1.5"/>
+                  <path d="M11 11V14M9.5 12.5H12.5" stroke="#4ade80" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
+              ),
+              label: "Fully Insured",
+              sub: "General & Liability",
+            },
+            {
+              icon: (
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <circle cx="11" cy="11" r="8" stroke="#4ade80" strokeWidth="1.5"/>
+                  <path d="M11 7C9.3 7 8 8.3 8 10C8 12.5 11 15 11 15C11 15 14 12.5 14 10C14 8.3 12.7 7 11 7Z" stroke="#4ade80" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <circle cx="11" cy="10" r="1.2" fill="#4ade80"/>
+                </svg>
+              ),
+              label: "Eco-Certified",
+              sub: "Best Mgmt. Practices",
+            },
+            {
+              icon: (
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="M11 3C11 3 5 7 5 12C5 15.3 7.7 18 11 18C14.3 18 17 15.3 17 12C17 7 11 3 11 3Z" stroke="#4ade80" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <path d="M11 18C11 18 11 12 16 9" stroke="#4ade80" strokeWidth="1.3" strokeLinecap="round"/>
+                </svg>
+              ),
+              label: "Environmentally Driven",
+              sub: "Sustainable Practices",
+            },
+          ].map((badge) => (
+            <div
+              key={badge.label}
+              className="flex-1 flex flex-col items-center justify-center gap-1.5 py-4 px-3 text-center group transition-colors duration-200"
+              style={{ borderColor: "#ffffff10" }}
+            >
+              <div className="opacity-80 group-hover:opacity-100 transition-opacity">
+                {badge.icon}
+              </div>
+              <p className="text-white/90 text-xs font-semibold leading-tight" style={{ fontFamily: DM }}>
+                {badge.label}
+              </p>
+              <p className="text-white/35 text-[10px] leading-tight" style={{ fontFamily: DM }}>
+                {badge.sub}
+              </p>
             </div>
           ))}
         </div>
@@ -526,15 +580,17 @@ export default function ServicesPage() {
       `}</style>
  
       <main style={{ background: BG }} className="overflow-hidden">
+        <Navbar  />
         <ServicesHero />
- 
+
         {services.map((service, i) => (
           <div key={service.id} id={service.id}>
             <ServiceSection service={service} flipped={i % 2 !== 0} />
           </div>
         ))}
- 
+
         <ServicesCTA />
+        <Footer />
       </main>
     </>
   );

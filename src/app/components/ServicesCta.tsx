@@ -12,6 +12,7 @@ interface ServiceItem {
   href: string;
   image: string;
   tags: string[];
+  color: string;
 }
  
 // --- Data ---
@@ -26,6 +27,7 @@ const services: ServiceItem[] = [
     href: "/services/natural-resource-and-conservation-projects",
     image: "/general/natural-resource-management-service.jpg",
     tags: ["Habitat Restoration", "Biodiversity", "Land Management", "Wildlife Support"],
+    color: "#4ade80",
   },
   {
     id: "stormwater",
@@ -36,6 +38,7 @@ const services: ServiceItem[] = [
     href: "/services/stormwater-and-pond-maintenance",
     image: "/general/storm-water-and-pond-maintenance-service.jpg",
     tags: ["BMP Compliance", "Water Quality", "Pond Health", "Sediment Control"],
+    color: "#38bdf8",
   },
   {
     id: "vegetation",
@@ -44,8 +47,9 @@ const services: ServiceItem[] = [
     description:
       "Comprehensive vegetation management promoting healthy ecosystems, enhanced landscapes, and control of invasive plant growth using industry-best and environmentally responsible techniques.",
     href: "/services/vegetation-management",
-    image: "/general/vegetation-management-service.jpg",
+    image: "/general/service-2.jpg",
     tags: ["Invasive Species", "Selective Treatment", "Meadow Restoration", "Brush Clearing"],
+    color: "#a3e635",
   },
 ];
  
@@ -85,7 +89,7 @@ const ServiceRow = ({ service, index, inView }: ServiceRowProps) => {
  
   return (
     <div
-      className="relative grid grid-cols-[56px_1fr_260px] lg:grid-cols-[72px_1fr_320px] last:border-b-0"
+      className="relative grid grid-cols-1 md:grid-cols-[56px_1fr_260px] lg:grid-cols-[72px_1fr_320px] last:border-b-0"
       style={{
         borderBottom: "1px solid rgba(255,255,255,0.07)",
         opacity: inView ? 1 : 0,
@@ -96,82 +100,10 @@ const ServiceRow = ({ service, index, inView }: ServiceRowProps) => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* ── Number column ── */}
+      {/* ── Image column (top on mobile, right on desktop) ── */}
       <div
-        className="flex items-start justify-center pt-9"
-        style={{ borderRight: "1px solid rgba(255,255,255,0.07)" }}
-      >
-        <span
-          className="text-[2.8rem] lg:text-[3.5rem] font-bold select-none leading-none transition-colors duration-500"
-          style={{
-            fontFamily: "'Playfair Display', Georgia, serif",
-            color: hovered ? "rgba(74,222,128,0.2)" : "rgba(255,255,255,0.06)",
-          }}
-        >
-          {service.number}
-        </span>
-      </div>
- 
-      {/* ── Content column ── */}
-      <div className="py-9 px-7 lg:px-10 flex flex-col justify-between gap-6 min-h-[220px]">
-        <div>
-          <h3
-            className="font-extrabold uppercase leading-tight mb-4 transition-colors duration-300"
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "clamp(1.1rem, 2vw, 1.5rem)",
-              letterSpacing: "-0.01em",
-              color: hovered ? "#4ade80" : "#f5f5f0",
-            }}
-          >
-            {service.label}
-          </h3>
- 
-          <p
-            className="text-sm leading-relaxed max-w-md"
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              color: "rgba(255,255,255,0.45)",
-            }}
-          >
-            {service.description}
-          </p>
-        </div>
- 
-        {/* Tags + link */}
-        <div className="flex flex-wrap items-center gap-2">
-          {service.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest rounded-sm transition-all duration-200"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                border: `1px solid ${hovered ? "rgba(74,222,128,0.3)" : "rgba(255,255,255,0.12)"}`,
-                color: hovered ? "#4ade80" : "rgba(255,255,255,0.35)",
-                background: hovered ? "rgba(74,222,128,0.06)" : "transparent",
-              }}
-            >
-              {tag}
-            </span>
-          ))}
- 
-          <a
-            href={service.href}
-            className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest transition-all duration-200 hover:gap-3"
-            style={{ color: "#4ade80", fontFamily: "'DM Sans', sans-serif" }}
-          >
-            Learn More
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-              <path d="M2 6.5h9M7 3.5l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-        </div>
-      </div>
- 
-      {/* ── Image column ── */}
-      <div
-        className="relative overflow-hidden"
-        style={{ minHeight: "220px", borderLeft: "1px solid rgba(255,255,255,0.07)" }}
+        className="relative overflow-hidden md:order-3 md:border-l md:border-l-[rgba(255,255,255,0.07)]"
+        style={{ minHeight: "220px" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -224,6 +156,103 @@ const ServiceRow = ({ service, index, inView }: ServiceRowProps) => {
           >
             View Service
           </span>
+        </div>
+      </div>
+
+      {/* ── Number column ── */}
+      <div
+        className="hidden md:flex items-start justify-center pt-9 md:order-1"
+        style={{ borderRight: "1px solid rgba(255,255,255,0.07)" }}
+      >
+        <span
+          className="text-[2.8rem] lg:text-[3.5rem] font-bold select-none leading-none transition-colors duration-500"
+          style={{
+            fontFamily: "'Playfair Display', Georgia, serif",
+            color: hovered ? `${service.color}33` : "rgba(255,255,255,0.06)",
+          }}
+        >
+          {service.number}
+        </span>
+      </div>
+
+      {/* ── Content column ── */}
+      <div className="py-6 px-5 md:py-9 md:px-7 lg:px-10 flex flex-col justify-between gap-5 md:gap-6 md:min-h-[220px] md:order-2">
+        <div>
+          {/* Mobile number + label row */}
+          <div className="flex items-center gap-3 mb-3 md:hidden">
+            <span
+              className="text-[1.5rem] font-bold select-none leading-none"
+              style={{
+                fontFamily: "'Playfair Display', Georgia, serif",
+                color: `${service.color}40`,
+              }}
+            >
+              {service.number}
+            </span>
+            <h3
+              className="font-extrabold uppercase leading-tight transition-colors duration-300"
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: "1.15rem",
+                letterSpacing: "-0.01em",
+                color: service.color,
+              }}
+            >
+              {service.label}
+            </h3>
+          </div>
+
+          {/* Desktop label */}
+          <h3
+            className="hidden md:block font-extrabold uppercase leading-tight mb-4 transition-colors duration-300"
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontSize: "clamp(1.1rem, 2vw, 1.5rem)",
+              letterSpacing: "-0.01em",
+              color: hovered ? service.color : "#f5f5f0",
+            }}
+          >
+            {service.label}
+          </h3>
+
+          <p
+            className="text-sm leading-relaxed max-w-md"
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              color: "rgba(255,255,255,0.45)",
+            }}
+          >
+            {service.description}
+          </p>
+        </div>
+
+        {/* Tags + link */}
+        <div className="flex flex-wrap items-center gap-2">
+          {service.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest rounded-sm transition-all duration-200"
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                border: `1px solid ${hovered ? `${service.color}4D` : "rgba(255,255,255,0.12)"}`,
+                color: hovered ? service.color : "rgba(255,255,255,0.35)",
+                background: hovered ? `${service.color}0F` : "transparent",
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+
+          <a
+            href={service.href}
+            className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest transition-all duration-200 hover:gap-3"
+            style={{ color: service.color, fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Learn More
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 6.5h9M7 3.5l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>

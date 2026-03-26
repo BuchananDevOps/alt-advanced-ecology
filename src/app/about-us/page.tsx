@@ -1,6 +1,8 @@
 "use client";
  
 import { useEffect, useRef, useState } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
  
 // ---------------------------------------------------------------------------
 // Types
@@ -167,7 +169,7 @@ function WhatWeDo() {
             <div className="grid grid-cols-3 gap-3 mt-10" style={animStyle(inView, 0.2)}>
               {[
                 { value: "20+", label: "Years Combined Experience" },
-                { value: "500+", label: "Projects Completed" },
+                { value: "100+", label: "Projects Completed" },
                 { value: "3", label: "Core Service Areas" },
               ].map((s) => (
                 <div key={s.label} className="rounded-xl px-4 py-5 flex flex-col gap-1"
@@ -660,6 +662,7 @@ export default function AboutPage() {
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap');
       `}</style>
       <main style={{ background: BG }} className="overflow-hidden">
+        <Navbar />
         <AboutHero />
         <WhatWeDo />
         <OurApproach />
@@ -667,6 +670,7 @@ export default function AboutPage() {
         <WhyChooseUs />
         <OurProcess />
         <FieldGallery />
+       <Footer />
       </main>
     </>
   );
