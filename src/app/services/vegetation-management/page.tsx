@@ -104,6 +104,36 @@ const ServiceRow = ({ service, index, inView }: { service: typeof services[0]; i
   );
 };
  
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Vegetation Management",
+  description: "Expert vegetation management including invasive species control, targeted herbicide application, mowing, brush hogging, and view-shed management in Delaware.",
+  provider: {
+    "@type": "LocalBusiness",
+    name: "Advanced Ecology LLC",
+    telephone: "(302) 230-1265",
+    address: { "@type": "PostalAddress", streetAddress: "1670 Porter Rd Unit B3", addressLocality: "Bear", addressRegion: "DE", postalCode: "19701", addressCountry: "US" },
+  },
+  areaServed: { "@type": "State", name: "Delaware" },
+  serviceType: "Vegetation Management",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Vegetation Services",
+    itemListElement: services.map((s, i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.body }, position: i + 1 })),
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function VegetationPage() {
   const heroRef = useInView(0.05);
   const servicesRef = useInView(0.05);
@@ -112,6 +142,8 @@ export default function VegetationPage() {
   return (
     <>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=DM+Sans:wght@400;500;600;700;800&display=swap');`}</style>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <main style={{ background: bg }}>
         <Navbar />
 
